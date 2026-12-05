@@ -2,32 +2,90 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>contáctanos por WhatsApp - Divina Selva</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto Directo WhatsApp - Divina Selva</title>
   <style>
-    .btn-whatsapp-flotante {
+    /* Contenedor fijo en la esquina inferior derecha */
+    .divina-selva-wa-container {
       position: fixed;
-      bottom: 25px;
-      right: 25px;
-      background-color: #25D366;
-      color: white;
-      padding: 14px 20px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-family: sans-serif;
-      font-weight: bold;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    .btn-whatsapp-flotante:hover {
+
+    /* Etiqueta informativa para clientes */
+    .divina-selva-wa-tooltip {
+      background-color: #ffffff;
+      color: #1f2937;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      border: 1px solid #e5e7eb;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* Botón circular flotante */
+    .divina-selva-wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background-color: #25D366;
+      color: #ffffff;
+      border-radius: 50%;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .divina-selva-wa-btn:hover {
       background-color: #1ebe5d;
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.55);
+    }
+
+    .divina-selva-wa-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: currentColor;
+    }
+
+    /* Ajuste automático para pantallas pequeñas */
+    @media (max-width: 480px) {
+      .divina-selva-wa-tooltip {
+        display: none;
+      }
+      .divina-selva-wa-container {
+        bottom: 18px;
+        right: 18px;
+      }
     }
   </style>
 </head>
 <body>
-  <a 
-    href="https://wa.me/573000000000?text=Hola%20Divina%20Selva,%20quisiera%20más%20información" 
-    target="_blank" 
-    class="btn-whatsapp-flotante">
-    Chat por WhatsApp
-  </a>
+
+  <!-- Widget flotante independiente de contacto directo para Divina Selva -->
+  <div class="divina-selva-wa-container" aria-label="Contacto directo por WhatsApp">
+    <span class="divina-selva-wa-tooltip">¿Tienes dudas? Escríbenos</span>
+    <a
+      href="https://wa.me/573000000000?text=Hola%20Divina%20Selva,%20me%20gustaría%20recibir%20información%20sobre%20sus%20servicios."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="divina-selva-wa-btn"
+      title="Chatear con Divina Selva por WhatsApp">
+      <!-- Ícono vectorial oficial de WhatsApp -->
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 28.8l6.584-1.726a12.74 12.74 0 0 0 6.32 1.676h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.394h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-3.906 1.024 1.042-3.808-.252-.402a10.587 10.587 0 0 1-1.624-5.646c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.106 7.518 3.116a10.566 10.566 0 0 1 3.112 7.52c0 5.864-4.77 10.634-10.63 10.634zm5.832-7.964c-.32-.16-1.892-.934-2.186-1.04-.294-.108-.508-.16-.72.16-.214.32-.826 1.04-1.012 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.736-.988-2.376-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.096 1.306 3.31c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+      </svg>
+    </a>
+  </div>
+
 </body>
 </html>
